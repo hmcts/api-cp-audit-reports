@@ -409,12 +409,14 @@ components:
           type: string
           format: date
         allUsers:
-          description: Boolean indicating if report is for all users or an individual
+          description: True for all users. False for either one user or selected users.
           type: boolean
         userEmail:
           description: Email address of user to run the report on
           type: string
           format: email
+        selectedUsers:
+          $ref: '#/components/schemas/SelectedAuditUsers'
         searchCriteria:
           description: Search criteria the user has chosen
           type: string
@@ -433,6 +435,19 @@ components:
           description: Hearing ID to run the report on
           type: string
           
+    SelectedAuditUsers:
+      description: Selected accounts for case, hearing or material reports. Omit for legacy requests. Mutually exclusive with userEmail and allUsers true.
+      type: object
+      required: [ userEmails ]
+      properties:
+        userEmails:
+          type: array
+          minItems: 2
+          maxItems: 50
+          items:
+            type: string
+            format: email
+
     AuditReportListingItem:
       type: object
       properties:
