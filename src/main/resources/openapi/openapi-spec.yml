@@ -23,6 +23,7 @@ tags:
   - name: material-search
   - name: user-search
   - name: audit-reports
+  - name: check-and-challenge
 
 paths:
   /:
@@ -268,6 +269,57 @@ paths:
                       $ref: '#/components/schemas/AuditReportListingItem'
         '400':
           description: Client error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /check-and-challenge/user-grants-by-dates-and-action:
+    get:
+      summary: Check and Challenge View Case Access Grant
+      description: Accepts parameters for Check and Challenge View Case Access Grant reporting.
+      operationId: getUserGrantsByDatesAndAction
+      tags:
+        - check-and-challenge
+      parameters:
+        - name: startDate
+          in: query
+          required: true
+          description: Start date of the report
+          schema:
+            type: string
+            format: date
+
+        - name: endDate
+          in: query
+          required: true
+          description: End date of the report
+          schema:
+            type: string
+            format: date
+
+        - name: accessElement
+          in: query
+          required: true
+          description: Access element
+          schema:
+            type: string
+            minLength: 1
+
+        - name: action
+          in: query
+          required: true
+          description: Action
+          schema:
+            type: string
+            minLength: 1
+
+      responses:
+        '200':
+          description: Request validated successfully
+
+        '400':
+          description: Invalid request parameters
           content:
             application/json:
               schema:
