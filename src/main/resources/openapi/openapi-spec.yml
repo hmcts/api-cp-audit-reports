@@ -274,11 +274,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /check-and-challenge/view-case-access-grant:
+  /check-and-challenge/user-grants-by-dates-and-action:
     get:
       summary: Check and Challenge View Case Access Grant
       description: Accepts parameters for Check and Challenge View Case Access Grant reporting.
-      operationId: grantElementsBasedOnAction
+      operationId: getUserGrantsByDatesAndAction
       tags:
         - check-and-challenge
       parameters:
